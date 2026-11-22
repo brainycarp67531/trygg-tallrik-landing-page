@@ -70,9 +70,11 @@
         <ul>
           <li><strong>Kontouppgifter:</strong> namn och e-postadress när du skapar ett konto.</li>
           <li><strong>Allergiprofil:</strong> de allergener och intoleranser du själv väljer att ange.</li>
-          <li><strong>Platsuppgifter:</strong> din ungefärliga eller exakta plats, bara om du ger Appen platsbehörighet i din enhet. Platsen används i stunden för att visa restauranger nära dig och skickas då till kartleverantören. Vi sparar inte din plats på våra servrar. <em>[Kontrollera att detta stämmer med hur Appen fungerar.]</em></li>
+          <li><strong>Platsuppgifter:</strong> din plats, bara om du ger Appen platsbehörighet i din enhet. Den används för att visa kartan runt dig. När du söker skickas söktexten och det kartområde du tittar på till vår server, som hämtar restauranger från Google (avsnitt 5). Vi sparar aldrig din exakta position och kopplar inte platsen till ditt konto. Däremot sparas sökresultat i 24 timmar tillsammans med söktexten och ett avrundat område (ungefär 1 km), så att samma sökning går snabbare för nästa person. Det sparade området går inte att knyta till dig.</li>
           <li><strong>Recensioner och betyg:</strong> betyg, text, restaurang och datum för de recensioner du publicerar, samt ditt förnamn.</li>
-          <li><strong>Sökräknare:</strong> hur många restaurangsökningar du gjort under innevarande månad, för att kunna tillämpa din sökgräns.</li>
+          <li><strong>Sökräknare:</strong> hur många restaurangsökningar du gjort under innevarande månad, för att kunna tillämpa din sökgräns, och hur många restaurangförslag och restaurangsidor du hämtat under dagen, för att skydda tjänsten mot missbruk.</li>
+          <li><strong>Samtycken:</strong> när du godkände villkoren och när du gav ditt samtycke till behandlingen av allergiuppgifter.</li>
+          <li><strong>Rapporter och blockeringar:</strong> vilka recensioner du rapporterat och varför, och vilka användare du blockerat. Den du rapporterar eller blockerar får inte veta det.</li>
           <li><strong>Prenumerations- och köpinformation:</strong> prenumerationsnivå och köphistorik, via RevenueCat. Vi tar aldrig del av dina kortuppgifter, eftersom betalningen hanteras av Apple (App Store) eller Google (Google Play).</li>
           <li><strong>Teknisk information:</strong> enhetstyp, operativsystem, appversion och serverloggar (till exempel IP-adress och tidpunkt för anrop till våra servrar). Den används för felsökning och säkerhet. Vi använder inga analys- eller spårningsverktyg för att samla in den, se avsnitt 8.</li>
         </ul>
@@ -112,14 +114,16 @@
         <p>Vi säljer aldrig dina personuppgifter. Vi delar dem bara med:</p>
         <ul>
           <li><strong>RevenueCat</strong> (personuppgiftsbiträde): hanterar prenumerationer och köp för vår räkning.</li>
-          <li><strong><em>[Molnleverantör]</em></strong> (personuppgiftsbiträde): lagrar och driver Appens data i <em>[land eller region]</em>.</li>
-          <li><strong>Kartleverantör</strong> (t.ex. Apple Maps): tar emot din plats när du söker efter restauranger, enligt leverantörens egen integritetspolicy.</li>
+          <li><strong>Supabase</strong> (personuppgiftsbiträde): driver Appens databas, inloggning och servrar. Uppgifterna lagras inom EU, i Irland.</li>
+          <li><strong>Resend</strong> (personuppgiftsbiträde): skickar Appens e-post, till exempel bekräftelse av konto och återställning av lösenord. Får din e-postadress.</li>
+          <li><strong>Google (Places API):</strong> tar emot söktexten och kartområdet från vår server när du söker restauranger, och skickar tillbaka restauranger, adresser och betyg. Anropet görs från vår server, så Google får inte din IP-adress, ditt namn eller ditt konto.</li>
+          <li><strong>Kartleverantör</strong> (Apple Maps på iPhone, Google Maps på Android): visar kartan och din position i Appen, enligt leverantörens egen integritetspolicy.</li>
           <li><strong>Apple och Google</strong> (självständigt personuppgiftsansvariga): hanterar appdistribution, betalning och prenumerationer enligt sina egna villkor.</li>
           <li><strong>Myndigheter:</strong> om vi är skyldiga enligt lag.</li>
         </ul>
         <p>Med våra personuppgiftsbiträden har vi personuppgiftsbiträdesavtal, så att de bara får behandla uppgifterna enligt våra instruktioner.</p>
         <p>Andra användare ser bara ditt förnamn, dina betyg och recensioner, samt allergierna på de recensioner där du valt att visa dem (avsnitt 4). De ser aldrig din e-postadress eller din fullständiga allergiprofil.</p>
-        <p><strong>Överföring utanför EU/EES.</strong> Apple, Google och RevenueCat är amerikanska bolag, så dina uppgifter kan föras över till USA. Överföringen sker med stöd av EU–US Data Privacy Framework när mottagaren är certifierad enligt det, och annars med EU-kommissionens standardavtalsklausuler. <em>[Kontrollera varje leverantörs certifiering på dataprivacyframework.gov.]</em> Du kan kontakta oss för att få veta vilka skyddsåtgärder som gäller.</p>
+        <p><strong>Överföring utanför EU/EES.</strong> Apple, Google, RevenueCat, Supabase och Resend är amerikanska bolag, så dina uppgifter kan föras över till USA. Överföringen sker med stöd av EU–US Data Privacy Framework när mottagaren är certifierad enligt det, och annars med EU-kommissionens standardavtalsklausuler. <em>[Kontrollera varje leverantörs certifiering på dataprivacyframework.gov.]</em> Du kan kontakta oss för att få veta vilka skyddsåtgärder som gäller.</p>
       </section>
 
       <section>
@@ -154,7 +158,7 @@
           <li>Återkalla ett samtycke du tidigare lämnat.</li>
           <li>Klaga till Integritetsskyddsmyndigheten (IMY), <a href="https://www.imy.se" rel="noopener" target="_blank">imy.se</a>.</li>
         </ul>
-        <p>Du raderar ditt konto direkt i Appen under <em>[Inställningar &gt; Konto &gt; Radera konto]</em>, och enskilda recensioner från din profil. För övriga rättigheter, kontakta oss på <a href="mailto:hej@tryggtallrik.se">hej@tryggtallrik.se</a>. Vi svarar inom en månad. Tiden kan förlängas med ytterligare två månader om begäran är komplex eller omfattande, och i så fall meddelar vi dig inom den första månaden.</p>
+        <p>Du raderar ditt konto direkt i Appen under <em>Mer &gt; Radera konto</em>, och enskilda recensioner under <em>Mina recensioner</em>. För övriga rättigheter, kontakta oss på <a href="mailto:hej@tryggtallrik.se">hej@tryggtallrik.se</a>. Vi svarar inom en månad. Tiden kan förlängas med ytterligare två månader om begäran är komplex eller omfattande, och i så fall meddelar vi dig inom den första månaden.</p>
       </section>
 
       <section>
